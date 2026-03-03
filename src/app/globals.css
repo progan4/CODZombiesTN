@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --zombie-dark: #0a0c0b;
+  --zombie-panel: #121614;
+  --zombie-border: #2a322e;
+  --zombie-accent: #c9a227;
+  --zombie-perk: #4ade80;
+  --zombie-blood: #991b1b;
+}
+
+body {
+  @apply bg-zombie-dark text-gray-100 antialiased;
+  font-feature-settings: "rlig" 1, "calt" 1;
+  background-image: radial-gradient(ellipse 120% 80% at 50% 0%, rgba(201, 162, 39, 0.04) 0%, transparent 50%);
+}
+
+.font-deutsch-gotisch {
+  font-family: "Deutsch-Gotisch Heavy", sans-serif;
+}
+
+.font-escom-bold {
+  font-family: "Escom Bold", "Escom", sans-serif;
+  font-weight: 700;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Subtle scanline / grit overlay */
+.grit-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.link-underline {
+  @apply relative;
+}
+.link-underline::after {
+  content: "";
+  @apply absolute left-0 -bottom-1 w-0 h-px bg-zombie-accent transition-all duration-200;
+}
+.link-underline:hover::after {
+  @apply w-full;
+}
